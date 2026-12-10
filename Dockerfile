@@ -5,4 +5,4 @@ COPY requirements.txt constraints.txt /app/
 RUN ./bin/pip install -r requirements.txt -c constraints.txt \
     && find /app -not -user plone -exec chown plone:plone {} \+
 
-USER plone
+USER 500:500
