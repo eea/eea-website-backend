@@ -1,6 +1,76 @@
 # Changelog
 
 
+## [6.1.6-2](https://github.com/eea/eea-website-backend/releases/tag/6.1.6-2) - 2026-11-12T00:32:04Z
+
+### Plone
+
+#### Upgrade [eeacms/plone-backend](https://github.com/eea/plone-backend): 6.1.6-1 ~ 6.1.6-2 
+
+##### eeacms/plone-backend:[6.1.6-2](https://github.com/eea/plone-backend/releases/tag/6.1.6-2)
+###### Dependency updates
+
+###### [eea.volto.policy](https://github.com/eea/eea.volto.policy/releases): 14.2 ~ 14.3
+
+* Change: Support composed image metadata and alt provenance in image blocks - refs #305021
+ [razvanMiu]
+
+
+## [6.1.6-1](https://github.com/eea/eea-website-backend/releases/tag/6.1.6-1) - 2026-11-10T20:11:31Z
+
+### Plone
+
+#### Upgrade [eeacms/plone-backend](https://github.com/eea/plone-backend): 6.1.5-1 ~ 6.1.6-1 
+
+##### eeacms/plone-backend:[6.1.6-1](https://github.com/eea/plone-backend/releases/tag/6.1.6-1)
+###### Plone
+
+###### Upgrade 6.1.5 ~ 6.1.6 
+
+* Plone [6.1.6](https://plone.org/download/releases/6.1.6)
+
+###### Internal
+
+- Upgrade Plone backend to 6.1.6
+
+Base image plone/plone-backend:6.1.6, fixing the 20261110 remote code
+execution advisory. Verified on the built image: Products.CMFPlone 6.1.6,
+Products.CMFEditions 4.0.7, Products.MimetypesRegistry 3.0.2,
+plone.batching 2.0.8, plone.restapi 9.15.8 -- the versions named in the
+advisory -- plus AccessControl 7.3 -> 7.7 and RestrictedPython 8.3 -> 9.0,
+whose guarded_sorted/guarded_tuple/guarded_bytes keep bytes/sorted/tuple/zip
+available to restricted code.
+
+No conflicts between constraints.txt and the 6.1.6 dist constraints.
+Full container test suite: 11/11 passed on the built image.
+
+Held back on purpose:
+- collective.taxonomy==3.1.8dev1 (collective/collective.taxonomy#172 open) - [Alin Voinea - [`3134e39`](https://github.com/eea/plone-backend/commit/3134e39fd2f1e59a0f9b56c1f5484485cd619f50)]
+
+
+## [6.1.5-3](https://github.com/eea/eea-website-backend/releases/tag/6.1.5-3) - 2026-11-02T00:20:12Z
+
+### Internal
+
+- feat: Run the development environment in Docker Sandboxes
+
+sbx bind-mounts the workspace at its host path but runs a different OS, so the
+venv created on the host cannot be used there, and `python -m venv` used to
+overwrite it in place. Move the environment out of the checkout: `.venv` on the
+host and `.venv-sbx` inside a sandbox (detected via SANDBOX_NAME/WORKSPACE_DIR,
+which sbx exports), so both can coexist in the same bind-mounted directory.
+
+`make sandbox` prepares a fresh sandbox: it installs the native build
+dependencies Plone needs when a wheel is missing (libpq, libldap, libxml2,
+libjpeg, ... - the plone/container-backend Dockerfile.builder list, mapped to
+Ubuntu 26.04 names), installs Python 3.12 with uv (the sandbox ships 3.14, newer
+than Plone 6.1 supports) and then runs `make all`. Outside a sandbox it is a
+no-op.
+
+Also download plone-constraints.txt atomically: a request blocked by the
+sandbox network policy answered with an error body and clobbered the tracked
+file. - [Alin Voinea -  [`096acfa`](https://github.com/eea/eea-website-backend/commit/096acfa014587c64564e9265818228abc769d354)]
+
 ## [6.1.5-2](https://github.com/eea/eea-website-backend/releases/tag/6.1.5-2) - 2026-10-30T12:49:45Z
 
 ### Internal
