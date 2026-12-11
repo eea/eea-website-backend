@@ -1,6 +1,16 @@
 # Changelog
 
 
+## [6.1.6-3](https://github.com/eea/eea-website-backend/releases/tag/6.1.6-3) - 2026-12-11T14:06:14Z
+
+### Internal
+
+- chore(docker): run container as non-root plone user by default (#15)
+
+* chore(docker): run container as non-root plone user by default
+
+* fix(docker): use numeric USER 500:500 for Kubernetes runAsNonRoot - [Alin Voinea -  [`9f02949`](https://github.com/eea/eea-website-backend/commit/9f029495ff965cb9fc7bf6031e030648a7225af6)]
+
 ## [6.1.6-2](https://github.com/eea/eea-website-backend/releases/tag/6.1.6-2) - 2026-11-12T00:32:04Z
 
 ### Plone
