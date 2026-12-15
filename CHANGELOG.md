@@ -1,6 +1,37 @@
 # Changelog
 
 
+## [6.1.6-4](https://github.com/eea/eea-website-backend/releases/tag/6.1.6-4) - 2026-12-15T14:39:00Z
+
+### Plone
+
+#### Upgrade [eeacms/plone-backend](https://github.com/eea/plone-backend): 6.1.6-2 ~ 6.1.6-3 
+
+##### eeacms/plone-backend:[6.1.6-3](https://github.com/eea/plone-backend/releases/tag/6.1.6-3)
+###### Internal
+
+- ci(jenkins): build, test and push plone-backend image to Docker Hub from Jenkins
+
+On master push eeacms/plone-backend:latest, on tag builds push the git tag,
+only after the tests pass. - [valentinab25 - [`627f99c`](https://github.com/eea/plone-backend/commit/627f99c9670813c5c7da9e77f9cd34de414d2a02)]
+
+### Internal
+
+- ci(jenkins): build, test and push eea-website-backend image to Docker Hub from Jenkins
+
+On master push eeacms/eea-website-backend:latest, on tag builds push the git tag,
+only after the tests pass. - [valentinab25 -  [`2ff3c31`](https://github.com/eea/eea-website-backend/commit/2ff3c3130ed7e658716a10e9fe941db05e929cb6)]
+- ci(jenkins): build and push eea-website-backend-devel image from Jenkins
+
+On master, right after eeacms/eea-website-backend:latest is pushed and while it is
+still on the node, build develop/ and push eeacms/eea-website-backend-devel:latest. - [valentinab25 -  [`ac9ae22`](https://github.com/eea/eea-website-backend/commit/ac9ae22026d05a790d627344fa4599f530a477a9)]
+- fix(develop): run devel build steps as root
+
+The base image runs as the non-root plone user (500:500) since 9f02949,
+so apt-get in develop/Dockerfile failed with 'Permission denied'.
+Switch to root for the build and back to 500:500 at the end, as in
+advisory-board-backend. - [valentinab25 -  [`5d394fb`](https://github.com/eea/eea-website-backend/commit/5d394fb4755d735fc7efb73ffc25f6b3eee66f9a)]
+
 ## [6.1.6-3](https://github.com/eea/eea-website-backend/releases/tag/6.1.6-3) - 2026-12-11T14:06:14Z
 
 ### Internal
