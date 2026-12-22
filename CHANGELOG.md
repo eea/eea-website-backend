@@ -1,6 +1,17 @@
 # Changelog
 
 
+## [6.1.7-5](https://github.com/eea/eea-website-backend/releases/tag/6.1.7-5) - 2026-12-22T19:23:43Z
+
+### Internal
+
+- chore: build and push amd64+arm64 images from Jenkins on one agent
+
+One docker agent for the whole job, no Rancher 1 upgrade stage, and the
+devel image (when DEVEL_IMAGE is set) pushed multi-arch as :latest.
+
+The GitHub Actions arm64 image workflow is removed: Jenkins builds both architectures. - [valentinab25 -  [`2836310`](https://github.com/eea/eea-website-backend/commit/28363109758563cc06e87ab9060f293d73218374)]
+
 ## [6.1.7-4](https://github.com/eea/eea-website-backend/releases/tag/6.1.7-4) - 2026-12-18T00:44:48Z
 
 ### Dependency updates
